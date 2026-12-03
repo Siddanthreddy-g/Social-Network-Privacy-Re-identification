@@ -1,5 +1,11 @@
-import pandas as pd
+"""Merge the raw SNAP Google+ files into clean_edges.csv and clean_features.csv.
+
+Run from the folder that contains the .edges and .feat files.
+"""
+
 import glob
+
+import pandas as pd
 
 # ====== 1) LOAD ALL EDGES FILES ======
 

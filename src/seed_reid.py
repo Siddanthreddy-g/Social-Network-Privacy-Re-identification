@@ -1,8 +1,15 @@
+"""Seed-based re-identification: propagate matches outward from a few known identities.
+
+Inputs: subgraph.gpickle, subgraph_anonymized.gpickle, sub_true_mapping.pkl.
+Output: seed_reid_results.csv.
+"""
+
 import pickle
 import random
+
+import networkx as nx
 import numpy as np
 import pandas as pd
-import networkx as nx
 from tqdm import tqdm
 
 # =========================================================
@@ -30,6 +37,7 @@ print(f"✅ Loaded {len(orig_nodes)} nodes")
 # =========================================================
 # HELPERS
 # =========================================================
+
 
 def pick_seed_nodes(fraction):
     """Pick fraction of nodes as known seeds."""
@@ -74,7 +82,7 @@ def run_seed_attack(seed_fraction):
 
     seeds_anon, initial_matches = pick_seed_nodes(seed_fraction)
 
-    matched = dict(initial_matches)   # anon → real
+    matched = dict(initial_matches)  # anon → real
     unmatched = [a for a in anon_nodes if a not in matched]
 
     # propagate until no change

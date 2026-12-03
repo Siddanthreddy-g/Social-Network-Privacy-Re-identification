@@ -1,7 +1,14 @@
-import pandas as pd
-import networkx as nx
-import tqdm
+"""Build the attributed NetworkX graph, then save an anonymized copy and a partial copy.
+
+Inputs: clean_edges.csv, clean_features.csv.
+Outputs: graph_original.gpickle, graph_anonymized.gpickle, graph_partial.gpickle.
+"""
+
 import pickle
+
+import networkx as nx
+import pandas as pd
+import tqdm
 
 edges = pd.read_csv("clean_edges.csv")
 print(f"Loaded edges: {len(edges)}")
@@ -26,7 +33,7 @@ with open("graph_original.gpickle", "wb") as f:
     pickle.dump(G_original, f)
 print("Saved: graph_original.gpickle")
 
-#anonymous
+# anonymous
 import random
 
 print("\nCreating anonymized graph...")
@@ -57,7 +64,7 @@ for edge in random.sample(edges_list, edges_to_remove):
     G_original.remove_edge(*edge)
 print("Edges removed")
 
-#remove attributes partially
+# remove attributes partially
 print("Removing attributes...")
 for node in G_original.nodes():
     attrs = G_original.nodes[node]
